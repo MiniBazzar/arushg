@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Punk Store | Wallet</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style> body{background:#0a0a0a;color:#00ff41;font-family:ui-monospace, Consolas, monospace} .card{background:#0009;border:1px solid #00ff4166;border-radius:12px}</style>
+</head>
+<body class="min-h-screen">
+<header class="p-4 border-b border-green-500/40 flex items-center justify-between">
+  <h1 class="text-2xl font-bold"><span class="brand-name">Punk Store</span></h1>
+  <nav class="space-x-4 text-sm">
+    <a href="shop.html" class="hover:text-white">Shop</a>
+    <a href="orders.html" class="hover:text-white">Orders</a>
+  </nav>
+</header>
+
+<main class="max-w-4xl mx-auto p-4">
+  <div class="grid md:grid-cols-2 gap-4">
+    <div class="card p-4">
+      <h2 class="text-lg font-bold mb-2">Your Balance</h2>
+      <div id="balance" class="text-3xl font-bold">₹0.00</div>
+      <div class="text-xs text-gray-300 mt-2">TRX Address: <span id="trx" class="underline"></span></div>
+      <div class="text-xs text-gray-300">Binance ID: <span id="bid"></span></div>
+      <p class="text-xs text-gray-400 mt-1" id="upi"></p>
+    </div>
+    <div class="card p-4">
+      <h2 class="text-lg font-bold mb-3">Add Funds (Manual)</h2>
+      <form id="payForm" class="space-y-2">
+        <label class="block text-sm">Method
+          <select id="method" class="w-full bg-transparent border border-green-500/60 rounded p-2">
+            <option>TRX</option>
+            <option>Binance</option>
+            <option>UPI</option>
+          </select>
+        </label>
+        <label class="block text-sm">Amount (INR)
+          <input id="amount" type="number" min="10" class="w-full bg-transparent border border-green-500/60 rounded p-2" placeholder="e.g., 200">
+        </label>
+        <label class="block text-sm">Upload Proof (screenshot / txn id as image)
+          <input id="proof" type="file" class="w-full text-green-900">
+        </label>
+        <button class="px-3 py-2 bg-green-500 text-black font-bold rounded">Submit</button>
+      </form>
+      <p class="text-xs text-gray-400 mt-2">Admin will approve and credit to your wallet.</p>
+    </div>
+  </div>
+
+  <div class="card p-4 mt-4">
+    <h3 class="text-lg font-bold mb-2">Recent Transactions</h3>
+    <div id="txns" class="text-sm"></div>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="helpers.js"></script>
+<script>
+async function load(){
+  const w = await api('/api/wallet');
+  balance.textContent = money(w.balance);
+  trx.textContent = window.PUNK_CONFIG.payments.trx_deposit_address;
+  bid.textContent = window.PUNK_CONFIG.payments.binance_id;
+  upi.textContent = window.PUNK_CONFIG.payments.upi_note;
+  txns.innerHTML = w.txns.map(t => `<div class="py-1 border-b border-green-500/20 flex justify-between">
+    <span>${t.type.toUpperCase()} • ${t.note||''}</span><b>${money(t.amount)}</b>
+  </div>`).join('') || '<div class="text-gray-400">No transactions yet.</div>';
+}
+document.getElementById('payForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  try{
+    const fd = new FormData();
+    fd.append('method', method.value);
+    fd.append('amount_paise', parseInt(Number(amount.value)*100));
+    if (proof.files[0]) fd.append('proof', proof.files[0]);
+    await fetch('/api/payments/create', { method:'POST', body: fd, credentials:'include' });
+    alert('Submitted. Wait for admin approval.'); load();
+  }catch(err){ alert('Failed: ' + err.message); }
+});
+load();
+</script>
+</body>
+</html>

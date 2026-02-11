@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punk Store | Secure Darknet Hosting</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: #0a0a0a;
+            color: #00ff41;
+            overflow-x: hidden;
+        }
+        
+        .hacker-font {
+            font-family: 'Share Tech Mono', monospace;
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 5px #00ff41, 0 0 10px #00ff41;
+        }
+        
+        .glow-box {
+            box-shadow: 0 0 10px #00ff41;
+        }
+        
+        .terminal-input {
+            background-color: rgba(0, 0, 0, 0.5);
+            border: 1px solid #00ff41;
+            color: #00ff41;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .terminal-input:focus {
+            outline: none;
+            box-shadow: 0 0 10px #00ff41;
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid #00ff41;
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: .15em;
+            animation: 
+                typing 3.5s steps(40, end),
+                blink-caret .75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #00ff41; }
+        }
+        
+        .scanline {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(0, 255, 65, 0.1) 0%,
+                rgba(0, 255, 65, 0) 10%
+            );
+            background-size: 100% 8px;
+            pointer-events: none;
+            animation: scanline 8s linear infinite;
+        }
+        
+        @keyframes scanline {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 0 100%;
+            }
+        }
+        
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <canvas id="matrix" class="matrix-bg"></canvas>
+    
+    <div class="scanline"></div>
+    
+    <header class="border-b border-green-500 border-opacity-50 sticky top-0 z-50 bg-black bg-opacity-70 backdrop-blur-sm">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-server text-2xl text-green-500 glow-text"></i>
+                    <a href="#hero" class="text-2xl md:text-3xl font-bold hacker-font glow-text">Onion<span class="text-white">Host</span></a>
+                </div>
+                <nav class="hidden md:flex space-x-8" id="nav-menu">
+                    <a href="#hero" class="hover:text-green-400 transition duration-300">Home</a>
+                    <a href="#services" class="hover:text-green-400 transition duration-300">Services</a>
+                    <a href="#pricing" class="hover:text-green-400 transition duration-300">Pricing</a>
+                    <a href="#about" class="hover:text-green-400 transition duration-300">About</a>
+                    <a href="#contact" class="hover:text-green-400 transition duration-300">Contact</a>
+                    <a href="login.html" class="hover:text-green-400 transition duration-300">Panel</a>
+                </nav>
+                <button class="md:hidden text-green-500" id="mobile-menu-button">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <section id="hero" class="py-20 px-4">
+        <div class="container mx-auto text-center">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl md:text-5xl font-bold mb-6 hacker-font glow-text typewriter">Secure Anonymous Hosting</h2>
+                <p class="text-lg md:text-xl mb-10 text-gray-300">Host your onion services with military-grade encryption and complete anonymity. No logs. No tracking. No compromises.</p>
+                <div class="flex flex-col md:flex-row justify-center gap-4">
+                    <a href="#pricing" class="bg-green-600 hover:bg-green-700 text-black font-bold py-3 px-6 rounded glow-box transition duration-300">
+                        <i class="fas fa-lock mr-2"></i> Get Started
+                    </a>
+                    <a href="#services" class="border border-green-500 hover:bg-green-900 hover:bg-opacity-30 text-green-500 font-bold py-3 px-6 rounded transition duration-300">
+                        <i class="fas fa-terminal mr-2"></i> Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="services" class="py-16 px-4">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold mb-12 text-center hacker-font glow-text">Our <span class="text-white">Features</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-black bg-opacity-50 p-6 rounded-lg border border-green-500 border-opacity-30 hover:glow-box transition duration-300">
+                    <div class="text-green-500 text-4xl mb-4">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Complete Anonymity</h3>
+                    <p class="text-gray-300">We don't ask for personal information. All payments accepted in Monero and Bitcoin.</p>
+                </div>
+                
+                <div class="bg-black bg-opacity-50 p-6 rounded-lg border border-green-500 border-opacity-30 hover:glow-box transition duration-300">
+                    <div class="text-green-500 text-4xl mb-4">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Military-Grade Security</h3>
+                    <p class="text-gray-300">End-to-end encryption with AES-256 and perfect forward secrecy for all communications.</p>
+                </div>
+                
+                <div class="bg-black bg-opacity-50 p-6 rounded-lg border border-green-500 border-opacity-30 hover:glow-box transition duration-300">
+                    <div class="text-green-500 text-4xl mb-4">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Global Network</h3>
+                    <p class="text-gray-300">Servers distributed worldwide in privacy-friendly jurisdictions with no data retention laws.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="pricing" class="py-16 px-4 bg-black bg-opacity-30">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold mb-12 text-center hacker-font glow-text">Hosting <span class="text-white">Plans</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div class="bg-black bg-opacity-70 p-6 rounded-lg border border-green-500 border-opacity-30 hover:glow-box transition duration-300">
+                    <h3 class="text-xl font-bold mb-4 text-center">Stealth</h3>
+                    <div class="text-green-500 text-4xl font-bold mb-4 text-center">0.005 XMR<span class="text-sm text-gray-400">/month</span></div>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>10GB Storage</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>100GB Bandwidth</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>1 vCPU</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>1GB RAM</span>
+                        </li>
+                        <li class="flex items-center text-gray-500">
+                            <i class="fas fa-times text-red-500 mr-2"></i>
+                            <span>DDoS Protection</span>
+                        </li>
+                    </ul>
+                    <a href="#" class="w-full bg-green-600 hover:bg-green-700 text-black font-bold py-2 px-4 rounded transition duration-300 block text-center">
+                        Select Plan
+                    </a>
+                </div>
+                
+                <div class="bg-black bg-opacity-70 p-6 rounded-lg border border-green-500 border-opacity-50 glow-box transform scale-105 z-10">
+                    <div class="absolute top-0 right-0 bg-green-600 text-black text-xs font-bold px-2 py-1 rounded-bl">POPULAR</div>
+                    <h3 class="text-xl font-bold mb-4 text-center">Ghost</h3>
+                    <div class="text-green-500 text-4xl font-bold mb-4 text-center">0.01 XMR<span class="text-sm text-gray-400">/month</span></div>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>50GB Storage</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>500GB Bandwidth</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>2 vCPU</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>4GB RAM</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Basic DDoS Protection</span>
+                        </li>
+                    </ul>
+                    <a href="#" class="w-full bg-green-600 hover:bg-green-700 text-black font-bold py-2 px-4 rounded transition duration-300 block text-center">
+                        Select Plan
+                    </a>
+                </div>
+                
+                <div class="bg-black bg-opacity-70 p-6 rounded-lg border border-green-500 border-opacity-30 hover:glow-box transition duration-300">
+                    <h3 class="text-xl font-bold mb-4 text-center">Phantom</h3>
+                    <div class="text-green-500 text-4xl font-bold mb-4 text-center">0.02 XMR<span class="text-sm text-gray-400">/month</span></div>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>200GB Storage</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>2TB Bandwidth</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>4 vCPU</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>8GB RAM</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Advanced DDoS Protection</span>
+                        </li>
+                    </ul>
+                    <a href="#" class="w-full bg-green-600 hover:bg-green-700 text-black font-bold py-2 px-4 rounded transition duration-300 block text-center">
+                        Select Plan
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="about" class="py-16 px-4">
+        <div class="container mx-auto max-w-4xl">
+            <h2 class="text-3xl font-bold mb-12 text-center hacker-font glow-text">Server <span class="text-white">Status</span></h2>
+            
+            <div class="bg-black bg-opacity-80 rounded-lg overflow-hidden border border-green-500 border-opacity-50">
+                <div class="bg-gray-900 px-4 py-2 flex items-center">
+                    <div class="flex space-x-2 mr-4">
+                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    </div>
+                    <div class="text-sm text-gray-400">root@punkstore:~</div>
+                </div>
+                <div class="p-4 font-mono text-sm">
+                    <div class="mb-2"><span class="text-green-500">root@punkstore</span>:<span class="text-blue-500">~</span>$ system status --all</div>
+                    <div class="mb-2">Initializing secure connection...</div>
+                    <div class="mb-2">Establishing Tor circuit...</div>
+                    <div class="mb-2">Connection encrypted (AES-256)</div>
+                    <div class="mb-4">
+                        <div>Server Status: <span class="text-green-500">Online</span></div>
+                        <div>Uptime: 99.98% (last 30 days)</div>
+                        <div>Active Nodes: 12</div>
+                        <div>Protected Services: 1,243</div>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="text-green-500">root@punkstore</span>:<span class="text-blue-500">~</span>$ 
+                        <input type="text" class="terminal-input flex-1 ml-2 px-2 py-1 bg-transparent" placeholder="Enter command...">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="py-16 px-4 bg-black bg-opacity-30">
+        <div class="container mx-auto max-w-4xl">
+            <h2 class="text-3xl font-bold mb-12 text-center hacker-font glow-text">Frequently <span class="text-white">Asked Questions</span></h2>
+            
+            <div class="space-y-4">
+                <div class="border-b border-green-500 border-opacity-30 pb-4">
+                    <button class="flex justify-between items-center w-full text-left">
+                        <h3 class="text-lg font-bold">Is my data really anonymous?</h3>
+                        <i class="fas fa-chevron-down text-green-500 transition-transform duration-300"></i>
+                    </button>
+                    <div class="mt-2 text-gray-300 hidden">
+                        <p>Yes. We implement multiple layers of security including Tor hidden services, end-to-end encryption, and strict no-logging policies. We don't require any personal information and accept anonymous cryptocurrency payments.</p>
+                    </div>
+                </div>
+                
+                <div class="border-b border-green-500 border-opacity-30 pb-4">
+                    <button class="flex justify-between items-center w-full text-left">
+                        <h3 class="text-lg font-bold">What payment methods do you accept?</h3>
+                        <i class="fas fa-chevron-down text-green-500 transition-transform duration-300"></i>
+                    </button>
+                    <div class="mt-2 text-gray-300 hidden">
+                        <p>We accept Monero (XMR) and Bitcoin (BTC) for maximum anonymity. All payments are processed automatically through our secure payment gateway with no human intervention.</p>
+                    </div>
+                </div>
+                
+                <div class="border-b border-green-500 border-opacity-30 pb-4">
+                    <button class="flex justify-between items-center w-full text-left">
+                        <h3 class="text-lg font-bold">Do you offer technical support?</h3>
+                        <i class="fas fa-chevron-down text-green-500 transition-transform duration-300"></i>
+                    </button>
+                    <div class="mt-2 text-gray-300 hidden">
+                        <p>We provide encrypted ticket support through our Tor hidden service. Response time is typically within 24 hours. For security reasons, we don't offer live chat or phone support.</p>
+                    </div>
+                </div>
+                
+                <div class="border-b border-green-500 border-opacity-30 pb-4">
+                    <button class="flex justify-between items-center w-full text-left">
+                        <h3 class="text-lg font-bold">What happens if my service gets DDoSed?</h3>
+                        <i class="fas fa-chevron-down text-green-500 transition-transform duration-300"></i>
+                    </button>
+                    <div class="mt-2 text-gray-300 hidden">
+                        <p>Our Ghost and Phantom plans include DDoS protection. For basic plans, we recommend implementing your own mitigation strategies. In extreme cases, we may temporarily relocate your service to a different node.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="contact" class="py-16 px-4">
+        <div class="container mx-auto max-w-4xl">
+            <h2 class="text-3xl font-bold mb-12 text-center hacker-font glow-text">Contact <span class="text-white">Us</span></h2>
+            
+            <div class="bg-black bg-opacity-50 p-6 rounded-lg border border-green-500 border-opacity-30">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-bold mb-4">Secure Communication</h3>
+                        <p class="text-gray-300 mb-6">For maximum security, please use our encrypted contact form or reach us through our Tor hidden service.</p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-key text-green-500 mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-bold">PGP Key</h4>
+                                    <p class="text-sm text-gray-400">0x1A2B3C4D5E6F7890</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-globe text-green-500 mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-bold">Onion Address</h4>
+                                    <p class="text-sm text-gray-400">punkstorexxxxxxxx.onion</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <form>
+                            <div class="mb-4">
+                                <label class="block text-gray-300 mb-2">Your PGP Key</label>
+                                <input type="text" class="terminal-input w-full px-3 py-2 rounded" placeholder="-----BEGIN PGP PUBLIC KEY BLOCK-----">
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-300 mb-2">Message</label>
+                                <textarea class="terminal-input w-full px-3 py-2 rounded" rows="4" placeholder="Encrypt your message with our PGP key"></textarea>
+                            </div>
+                            <button type="submit" class="bg-green-600 hover:bg-green-700 text-black font-bold py-2 px-4 rounded transition duration-300 w-full">
+                                <i class="fas fa-paper-plane mr-2"></i> Send Encrypted Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="bg-black bg-opacity-70 py-8 px-4 border-t border-green-500 border-opacity-30">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                    <i class="fas fa-server text-xl text-green-500"></i>
+                    <span class="text-xl font-bold hacker-font">Punk Store</span>
+                </div>
+                
+                <div class="flex space-x-6 mb-4 md:mb-0">
+                    <a href="#" class="text-gray-400 hover:text-green-500 transition duration-300">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-green-500 transition duration-300">
+                        <i class="fab fa-telegram"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-green-500 transition duration-300">
+                        <i class="fab fa-keybase"></i>
+                    </a>
+                </div>
+                
+                <div class="text-sm text-gray-500">
+                    &copy; 2023 Punk Store. All rights reserved.
+                </div>
+            </div>
+            
+            <div class="mt-6 pt-6 border-t border-gray-800 text-center text-xs text-gray-600">
+                <p>Warning: This service is intended for legal purposes only. We do not condone illegal activities.</p>
+                <p class="mt-2">Server location: Classified | Jurisdiction: Privacy Haven</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Matrix background effect
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        
+        const katakana = 'アァカサタナハマヤャラワガザダバパイィキシシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン';
+        const latin = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const nums = '0123456789';
+        
+        const alphabet = katakana + latin + nums;
+        
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        
+        const rainDrops = [];
+        
+        for (let x = 0; x < columns; x++) {
+            rainDrops[x] = 1;
+        }
+        
+        const draw = () => {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#00FF41';
+            ctx.font = fontSize + 'px monospace';
+            
+            for (let i = 0; i < rainDrops.length; i++) {
+                const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+                
+                if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    rainDrops[i] = 0;
+                }
+                rainDrops[i]++;
+            }
+        };
+        
+        setInterval(draw, 30);
+        
+        // FAQ accordion functionality
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                const icon = button.querySelector('i');
+                
+                if (content.classList.contains('hidden')) {
+                    content.classList.remove('hidden');
+                    icon.classList.add('rotate-180');
+                } else {
+                    content.classList.add('hidden');
+                    icon.classList.remove('rotate-180');
+                }
+            });
+        });
+        
+        // Terminal input focus effect
+        const terminalInput = document.querySelector('.terminal-input');
+        if (terminalInput) { // Sicherstellen, dass das Element existiert
+            terminalInput.addEventListener('focus', () => {
+                terminalInput.parentElement.classList.add('glow-text');
+            });
+            
+            terminalInput.addEventListener('blur', () => {
+                terminalInput.parentElement.classList.remove('glow-text');
+            });
+        }
+        
+        // Responsive menu toggle
+        const menuButton = document.querySelector('button.md\\:hidden');
+        const navMenu = document.querySelector('#nav-menu');
+        
+        if (menuButton && navMenu) { // Sicherstellen, dass die Elemente existieren
+            menuButton.addEventListener('click', () => {
+                navMenu.classList.toggle('hidden');
+                navMenu.classList.toggle('absolute');
+                navMenu.classList.toggle('top-16');
+                navMenu.classList.toggle('right-4');
+                navMenu.classList.toggle('bg-black');
+                navMenu.classList.toggle('bg-opacity-90');
+                navMenu.classList.toggle('p-4');
+                navMenu.classList.toggle('rounded');
+                navMenu.classList.toggle('border');
+                navMenu.classList.toggle('border-green-500');
+                navMenu.classList.toggle('flex-col');
+                navMenu.classList.toggle('space-y-4');
+                navMenu.classList.toggle('space-x-0');
+            });
+        }
+    </script>
+</body>
+</html>

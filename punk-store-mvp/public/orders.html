@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Punk Store | Orders</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style> body{background:#0a0a0a;color:#00ff41;font-family:ui-monospace, Consolas, monospace} .card{background:#0009;border:1px solid #00ff4166;border-radius:12px}</style>
+</head>
+<body class="min-h-screen">
+<header class="p-4 border-b border-green-500/40 flex items-center justify-between">
+  <h1 class="text-2xl font-bold"><span class="brand-name">Punk Store</span></h1>
+  <nav class="space-x-4 text-sm">
+    <a href="shop.html" class="hover:text-white">Shop</a>
+    <a href="wallet.html" class="hover:text-white">Wallet</a>
+  </nav>
+</header>
+
+<main class="max-w-4xl mx-auto p-4">
+  <div class="card p-4">
+    <h2 class="text-lg font-bold mb-2">Your Orders</h2>
+    <div id="list"></div>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="helpers.js"></script>
+<script>
+async function load() {
+  const arr = await api('/api/orders');
+  list.innerHTML = arr.map(o => `
+    <div class="py-2 border-b border-green-500/20">
+      <div class="flex justify-between">
+        <span>#${o.id} • ${o.product_name} x${o.qty} • <b>${(o.status).toUpperCase()}</b></span>
+        <span>${(o.amount/100).toFixed(2)}</span>
+      </div>
+      ${o.note ? `<div class="text-xs text-gray-400">${o.note}</div>` : ''}
+    </div>
+  `).join('') || '<div class="text-gray-400">No orders yet.</div>';
+}
+load();
+</script>
+</body>
+</html>

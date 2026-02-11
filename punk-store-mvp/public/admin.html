@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Punk Store | Admin</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style> body{background:#0a0a0a;color:#00ff41;font-family:ui-monospace, Consolas, monospace} .card{background:#0009;border:1px solid #00ff4166;border-radius:12px}</style>
+</head>
+<body class="min-h-screen">
+<header class="p-4 border-b border-green-500/40 flex items-center justify-between">
+  <h1 class="text-2xl font-bold"><span class="brand-name">Punk Store</span> Admin</h1>
+  <nav class="space-x-4 text-sm">
+    <a href="shop.html" class="hover:text-white">Shop</a>
+    <a href="wallet.html" class="hover:text-white">Wallet</a>
+  </nav>
+</header>
+
+<main class="max-w-6xl mx-auto p-4">
+  <div class="grid md:grid-cols-2 gap-4">
+    <div class="card p-4">
+      <h2 class="text-lg font-bold mb-2">Credit Wallet</h2>
+      <form id="creditForm" class="space-y-2">
+        <input id="user" placeholder="username" class="w-full bg-transparent border border-green-500/60 rounded p-2">
+        <input id="amt" type="number" placeholder="Amount (INR)" class="w-full bg-transparent border border-green-500/60 rounded p-2">
+        <input id="note" placeholder="Note" class="w-full bg-transparent border border-green-500/60 rounded p-2">
+        <button class="px-3 py-2 bg-green-500 text-black font-bold rounded">Credit</button>
+      </form>
+    </div>
+    <div class="card p-4">
+      <h2 class="text-lg font-bold mb-2">Add Product</h2>
+      <form id="prodForm" class="space-y-2">
+        <input id="pname" placeholder="Name" class="w-full bg-transparent border border-green-500/60 rounded p-2">
+        <textarea id="pdesc" placeholder="Description" class="w-full bg-transparent border border-green-500/60 rounded p-2"></textarea>
+        <input id="pprice" type="number" placeholder="Price (INR)" class="w-full bg-transparent border border-green-500/60 rounded p-2">
+        <input id="pstock" type="number" placeholder="Stock" class="w-full bg-transparent border border-green-500/60 rounded p-2">
+        <button class="px-3 py-2 bg-green-500 text-black font-bold rounded">Create</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="helpers.js"></script>
+<script>
+document.getElementById('creditForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  try{
+    await api('/api/admin/credit', { method:'POST', body: JSON.stringify({ username: user.value, amount_paise: parseInt(Number(amt.value)*100), note: note.value })});
+    alert('Credited');
+  }catch(err){ alert(err.message); }
+});
+
+document.getElementById('prodForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  try{
+    await api('/api/admin/product', { method:'POST', body: JSON.stringify({ name: pname.value, description: pdesc.value, price_paise: parseInt(Number(pprice.value)*100), stock: parseInt(pstock.value||'0') })});
+    alert('Product created');
+  }catch(err){ alert(err.message); }
+});
+</script>
+</body>
+</html>
